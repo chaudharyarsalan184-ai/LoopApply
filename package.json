@@ -1,0 +1,37 @@
+{
+  "name": "job-agent",
+  "version": "1.0.0",
+  "description": "Job scraper and auto-apply agent with Turso, Playwright, and Claude",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev:once": "tsx src/scheduler.ts --once",
+    "dev:scraper": "tsx src/scraper/runScraper.ts",
+    "dev:matcher": "tsx src/matcher/matchJobs.ts",
+    "dev:apply": "tsx src/apply-agent/runApplyAgent.ts",
+    "scheduler": "tsx src/scheduler.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@libsql/client": "^0.14.0",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.39.3",
+    "node-cron": "^3.0.3",
+    "pino": "^9.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/node-cron": "^3.0.11",
+    "drizzle-kit": "^0.30.4",
+    "playwright": "^1.50.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
